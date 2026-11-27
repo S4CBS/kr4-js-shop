@@ -6,9 +6,9 @@
   <title>Механическая клавиатура KeyCraft Pro 75 | KeyCraft</title>
   <meta name="description" content="Флагманская механическая клавиатура KeyCraft Pro 75: беспроводной режим, корпус из анодированного алюминия, сокеты Hot-Swap и заводская смазка.">
   <link rel="icon" href="favicon.ico">
-  <link rel="canonical" href="https://s4cbs.github.io/kr3-responsive-shop/product.html">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/shop.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
@@ -41,6 +41,9 @@
             <a href="index.html#popular" class="site-nav__link">Популярное</a>
           </li>
           <li class="site-nav__item">
+            <a href="cart.html" class="site-nav__link">Корзина <span data-cart-count></span></a>
+          </li>
+          <li class="site-nav__item">
             <a href="order.html" class="site-nav__link">Заказ</a>
           </li>
           <li class="site-nav__item">
@@ -68,7 +71,10 @@
   <div class="site-nav-overlay" id="nav-overlay" aria-hidden="true"></div>
 
   <!-- Единственный main -->
-  <main id="main-content" class="site-main">
+  <main id="alternate-product" class="site-main" hidden>
+    <section class="container" id="product-view"></section>
+  </main>
+  <main id="main-content" class="site-main" data-flagship>
     <div class="container">
 
       <!-- Хлебные крошки -->
@@ -128,8 +134,8 @@
           </p>
 
           <div class="button-group product-detail__actions">
-            <a href="order.html" class="button button--primary">Оформить заказ</a>
-            <button type="button" class="button button--outline" data-open-modal="quick-order" data-product="KeyCraft Pro 75">Купить в 1 клик</button>
+            <a href="order.html?id=1" class="button button--primary">Оформить заказ</a>
+            <button type="button" class="button button--outline" data-add-product="1">В корзину</button>
             <a href="catalog.html" class="button button--secondary">Назад в каталог</a>
           </div>
         </div>
@@ -267,15 +273,15 @@
             </div>
             <div class="product-card__body">
               <span class="product-card__category">Переключатели</span>
-              <h3 class="product-card__title"><a href="product.html">Свитчи Linear Red (70 шт)</a></h3>
+              <h3 class="product-card__title"><a href="product.html?id=5">Свитчи Linear Red (70 шт)</a></h3>
               <p class="product-card__description">Запасной комплект тихих линейных переключателей для замены или кастомизации.</p>
               <div class="product-card__footer">
                 <div class="product-card__price-box">
                   <span class="product-card__price">2 490 ₽</span>
                 </div>
                 <div class="button-group">
-                  <a href="product.html" class="button button--primary">Подробнее</a>
-                  <button type="button" class="button button--outline" data-open-modal="quick-order" data-product="Свитчи Linear Red (70 шт)">Купить</button>
+                  <a href="product.html?id=5" class="button button--primary">Подробнее</a>
+                  <button type="button" class="button button--outline" data-add-product="5">В корзину</button>
                 </div>
               </div>
             </div>
@@ -301,15 +307,15 @@
             </div>
             <div class="product-card__body">
               <span class="product-card__category">Кейкапы</span>
-              <h3 class="product-card__title"><a href="product.html">Кейкапы Gradient Wave PBT</a></h3>
+              <h3 class="product-card__title"><a href="product.html?id=6">Кейкапы Gradient Wave PBT</a></h3>
               <p class="product-card__description">Набор из 134 клавиш профиля Cherry с сублимационной печатью символов.</p>
               <div class="product-card__footer">
                 <div class="product-card__price-box">
                   <span class="product-card__price">3 290 ₽</span>
                 </div>
                 <div class="button-group">
-                  <a href="product.html" class="button button--primary">Подробнее</a>
-                  <button type="button" class="button button--outline" data-open-modal="quick-order" data-product="Кейкапы Gradient Wave PBT">Купить</button>
+                  <a href="product.html?id=6" class="button button--primary">Подробнее</a>
+                  <button type="button" class="button button--outline" data-add-product="6">В корзину</button>
                 </div>
               </div>
             </div>
@@ -335,15 +341,15 @@
             </div>
             <div class="product-card__body">
               <span class="product-card__category">Клавиатуры 65%</span>
-              <h3 class="product-card__title"><a href="product.html">KeyCraft Master 65 Walnut</a></h3>
+              <h3 class="product-card__title"><a href="product.html?id=2">KeyCraft Master 65 Walnut</a></h3>
               <p class="product-card__description">Основа из натурального темного ореха и компактный формат для рабочих поездок.</p>
               <div class="product-card__footer">
                 <div class="product-card__price-box">
                   <span class="product-card__price">9 490 ₽</span>
                 </div>
                 <div class="button-group">
-                  <a href="product.html" class="button button--primary">Подробнее</a>
-                  <button type="button" class="button button--outline" data-open-modal="quick-order" data-product="KeyCraft Master 65">Купить</button>
+                  <a href="product.html?id=2" class="button button--primary">Подробнее</a>
+                  <button type="button" class="button button--outline" data-add-product="2">В корзину</button>
                 </div>
               </div>
             </div>
@@ -409,9 +415,9 @@
         <h2 id="modal-title" class="modal__title">Быстрый заказ</h2>
         <button type="button" class="modal__close" data-close-modal aria-label="Закрыть модальное окно">×</button>
       </div>
-      <p class="modal__description">Оставьте контакты, и менеджер перезвонит для подтверждения деталей заказа в течение 15 минут.</p>
+      <p class="modal__description">Оставьте контакты для подготовки учебной заявки.</p>
       
-      <form action="order.html" method="get" class="order-form">
+      <form class="order-form" data-consultation novalidate>
         <div class="order-form__field">
           <label for="modal-name" class="order-form__label">Ваше имя <span class="order-form__required">*</span></label>
           <input type="text" id="modal-name" name="user_name" class="order-form__input" placeholder="Иван Иванов" autocomplete="name" required>
@@ -436,7 +442,7 @@
 
         <div class="order-form__field">
           <label for="modal-consent" class="order-form__checkbox-label">
-            <input type="checkbox" id="modal-consent" name="consent" class="order-form__checkbox" required checked>
+            <input type="checkbox" id="modal-consent" name="consent" class="order-form__checkbox" required>
             <span>Согласен на обработку персональных данных</span>
           </label>
         </div>
@@ -455,6 +461,6 @@
     </svg>
   </button>
 
-  <script src="js/main.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

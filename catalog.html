@@ -6,9 +6,9 @@
   <title>Каталог механических клавиатур и аксессуаров | KeyCraft</title>
   <meta name="description" content="Полный каталог механических клавиатур 65%, 75%, TKL, переключателей и PBT-кейкапов KeyCraft. Фильтры по параметрам и быстрая доставка.">
   <link rel="icon" href="favicon.ico">
-  <link rel="canonical" href="https://s4cbs.github.io/kr3-responsive-shop/catalog.html">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/shop.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
@@ -39,6 +39,9 @@
           </li>
           <li class="site-nav__item">
             <a href="index.html#popular" class="site-nav__link">Популярное</a>
+          </li>
+          <li class="site-nav__item">
+            <a href="cart.html" class="site-nav__link">Корзина <span data-cart-count></span></a>
           </li>
           <li class="site-nav__item">
             <a href="order.html" class="site-nav__link">Заказ</a>
@@ -86,383 +89,45 @@
 
       <!-- Раскладка страницы каталога с фильтрами -->
       <div class="catalog-layout">
-        
-        <!-- Боковой блок фильтров (Aside: липкий на десктопе, аккордеон на мобильных) -->
         <aside class="catalog-filters" aria-label="Фильтры товаров">
-          <button type="button" class="catalog-filters__toggle" id="filter-toggle-btn" aria-expanded="false" aria-controls="catalog-filters-form">
-            <span>Параметры и фильтры</span>
-            <span class="catalog-filters__toggle-icon" aria-hidden="true">▼</span>
-          </button>
-
+          <button type="button" class="catalog-filters__toggle" id="filter-toggle-btn"
+                  aria-expanded="false" aria-controls="catalog-filters-form">Фильтры товаров</button>
           <h2 class="catalog-filters__title">Фильтры</h2>
-
-          <form action="catalog.html" method="get" id="catalog-filters-form" class="catalog-filters__form">
-            <!-- Группа 1: Категории -->
-            <div class="catalog-filters__group">
-              <h3 class="catalog-filters__group-title">Категория</h3>
-              <ul class="catalog-filters__list">
-                <li class="catalog-filters__item">
-                  <input type="checkbox" id="filter-cat-keyboards" name="cat" value="keyboards" class="catalog-filters__input" checked>
-                  <label for="filter-cat-keyboards" class="catalog-filters__label">
-                    <span>Клавиатуры (4)</span>
-                  </label>
-                </li>
-                <li class="catalog-filters__item">
-                  <input type="checkbox" id="filter-cat-switches" name="cat" value="switches" class="catalog-filters__input">
-                  <label for="filter-cat-switches" class="catalog-filters__label">
-                    <span>Переключатели (1)</span>
-                  </label>
-                </li>
-                <li class="catalog-filters__item">
-                  <input type="checkbox" id="filter-cat-keycaps" name="cat" value="keycaps" class="catalog-filters__input">
-                  <label for="filter-cat-keycaps" class="catalog-filters__label">
-                    <span>Кейкапы (1)</span>
-                  </label>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Группа 2: Форм-фактор -->
-            <div class="catalog-filters__group">
-              <h3 class="catalog-filters__group-title">Формат раскладки</h3>
-              <ul class="catalog-filters__list">
-                <li class="catalog-filters__item">
-                  <input type="checkbox" id="filter-fmt-65" name="format" value="65" class="catalog-filters__input">
-                  <label for="filter-fmt-65" class="catalog-filters__label">
-                    <span>65% компактная</span>
-                  </label>
-                </li>
-                <li class="catalog-filters__item">
-                  <input type="checkbox" id="filter-fmt-75" name="format" value="75" class="catalog-filters__input" checked>
-                  <label for="filter-fmt-75" class="catalog-filters__label">
-                    <span>75% с рядом F-клавиш</span>
-                  </label>
-                </li>
-                <li class="catalog-filters__item">
-                  <input type="checkbox" id="filter-fmt-tkl" name="format" value="tkl" class="catalog-filters__input">
-                  <label for="filter-fmt-tkl" class="catalog-filters__label">
-                    <span>TKL (80% без NumPad)</span>
-                  </label>
-                </li>
-                <li class="catalog-filters__item">
-                  <input type="checkbox" id="filter-fmt-retro" name="format" value="retro" class="catalog-filters__input">
-                  <label for="filter-fmt-retro" class="catalog-filters__label">
-                    <span>Классическая база</span>
-                  </label>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Группа 3: Подключение -->
-            <div class="catalog-filters__group">
-              <h3 class="catalog-filters__group-title">Подключение</h3>
-              <ul class="catalog-filters__list">
-                <li class="catalog-filters__item">
-                  <input type="radio" id="filter-conn-all" name="conn" value="all" class="catalog-filters__input" checked>
-                  <label for="filter-conn-all" class="catalog-filters__label">
-                    <span>Все типы</span>
-                  </label>
-                </li>
-                <li class="catalog-filters__item">
-                  <input type="radio" id="filter-conn-wireless" name="conn" value="wireless" class="catalog-filters__input">
-                  <label for="filter-conn-wireless" class="catalog-filters__label">
-                    <span>Беспроводные (2.4G + BT)</span>
-                  </label>
-                </li>
-                <li class="catalog-filters__item">
-                  <input type="radio" id="filter-conn-wired" name="conn" value="wired" class="catalog-filters__input">
-                  <label for="filter-conn-wired" class="catalog-filters__label">
-                    <span>Проводные Type-C</span>
-                  </label>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Группа 4: Наличие -->
-            <div class="catalog-filters__group">
-              <h3 class="catalog-filters__group-title">Наличие</h3>
-              <ul class="catalog-filters__list">
-                <li class="catalog-filters__item">
-                  <input type="checkbox" id="filter-stock-in" name="stock" value="in_stock" class="catalog-filters__input" checked>
-                  <label for="filter-stock-in" class="catalog-filters__label">
-                    <span>В наличии на складе</span>
-                  </label>
-                </li>
-                <li class="catalog-filters__item">
-                  <input type="checkbox" id="filter-stock-preorder" name="stock" value="preorder" class="catalog-filters__input">
-                  <label for="filter-stock-preorder" class="catalog-filters__label">
-                    <span>Предзаказ</span>
-                  </label>
-                </li>
-              </ul>
-            </div>
-
-            <div class="catalog-filters__actions">
-              <button type="submit" class="button button--primary button--full">Применить фильтры</button>
-              <a href="catalog.html" class="button button--secondary button--full">Сбросить</a>
-            </div>
+          <form class="catalog-filters__form" id="catalog-filters-form">
+            <label for="catalog-category">Категория</label>
+            <select class="order-form__select" id="catalog-category">
+              <option value="">Все категории</option>
+            </select>
+            <label class="stock-filter"><input type="checkbox" id="catalog-stock"> Только в наличии</label>
           </form>
         </aside>
-
-        <!-- Колонка с карточками товаров -->
-        <section class="catalog-layout__content" aria-label="Список товаров каталога">
-          
-          <!-- Панель сортировки и счетчик -->
-          <div class="catalog-toolbar">
-            <p class="catalog-toolbar__count">Найдено 6 товаров</p>
-            <div>
-              <label for="catalog-sort" class="visually-hidden">Сортировать товары</label>
-              <select id="catalog-sort" name="catalog_sort" class="catalog-toolbar__select">
-                <option value="popular">По популярности</option>
-                <option value="price_asc">Сначала недорогие</option>
-                <option value="price_desc">Сначала премиальные</option>
-                <option value="new">Сначала новинки</option>
+        <section class="catalog-layout__content" aria-label="Товары каталога">
+          <div class="catalog-controls">
+            <div class="order-form__field">
+              <label for="catalog-search">Поиск по названию</label>
+              <input class="order-form__input" type="search" id="catalog-search" placeholder="Например, KeyCraft">
+            </div>
+            <div class="order-form__field">
+              <label for="catalog-sort">Сортировка</label>
+              <select class="order-form__select" id="catalog-sort">
+                <option value="">По умолчанию</option>
+                <option value="asc">Сначала дешевле</option>
+                <option value="desc">Сначала дороже</option>
+                <option value="name">По названию</option>
               </select>
             </div>
           </div>
-
-          <!-- Сетка карточек товаров -->
-          <div class="catalog-grid">
-            
-            <!-- Товар 1 -->
-            <article class="product-card">
-              <span class="product-card__badge product-card__badge--hit">Хит продаж</span>
-              <div class="product-card__image-box">
-                <picture>
-                  <source type="image/webp" 
-                          srcset="images/product-1-480.webp 480w, images/product-1-800.webp 800w" 
-                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px">
-                  <source type="image/png" 
-                          srcset="images/product-1-480.png 480w, images/product-1-800.png 800w" 
-                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px">
-                  <img src="images/product-1.svg" 
-                       alt="Клавиатура KeyCraft Pro 75" 
-                       class="product-card__image" 
-                       width="320" 
-                       height="240" 
-                       loading="lazy">
-                </picture>
-              </div>
-              <div class="product-card__body">
-                <span class="product-card__category">Клавиатуры 75%</span>
-                <h2 class="product-card__title">
-                  <a href="product.html">KeyCraft Pro 75</a>
-                </h2>
-                <p class="product-card__description">
-                  Тройной режим связи, корпус из анодированного алюминия, гаскет-строение и свитчи с заводской смазкой.
-                </p>
-                <div class="product-card__footer">
-                  <div class="product-card__price-box">
-                    <span class="product-card__price">11 990 ₽</span>
-                  </div>
-                  <div class="button-group">
-                    <a href="product.html" class="button button--primary">Подробнее</a>
-                    <button type="button" class="button button--outline" data-open-modal="quick-order" data-product="KeyCraft Pro 75">Купить</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Товар 2 -->
-            <article class="product-card">
-              <span class="product-card__badge product-card__badge--new">Новинка</span>
-              <div class="product-card__image-box">
-                <picture>
-                  <source type="image/webp" 
-                          srcset="images/product-2-480.webp 480w, images/product-2-800.webp 800w" 
-                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px">
-                  <source type="image/png" 
-                          srcset="images/product-2-480.png 480w, images/product-2-800.png 800w" 
-                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px">
-                  <img src="images/product-2.svg" 
-                       alt="Клавиатура KeyCraft Master 65" 
-                       class="product-card__image" 
-                       width="320" 
-                       height="240" 
-                       loading="lazy">
-                </picture>
-              </div>
-              <div class="product-card__body">
-                <span class="product-card__category">Клавиатуры 65%</span>
-                <h2 class="product-card__title">
-                  <a href="product.html">KeyCraft Master 65</a>
-                </h2>
-                <p class="product-card__description">
-                  Основа из натурального темного ореха, мягкая шумоизоляция из порона и компактный формат для рабочих поездок.
-                </p>
-                <div class="product-card__footer">
-                  <div class="product-card__price-box">
-                    <span class="product-card__price">9 490 ₽</span>
-                  </div>
-                  <div class="button-group">
-                    <a href="product.html" class="button button--primary">Подробнее</a>
-                    <button type="button" class="button button--outline" data-open-modal="quick-order" data-product="KeyCraft Master 65">Купить</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Товар 3 -->
-            <article class="product-card product-card--discount">
-              <span class="product-card__badge product-card__badge--discount">Скидка 15%</span>
-              <div class="product-card__image-box">
-                <picture>
-                  <source type="image/webp" 
-                          srcset="images/product-3-480.webp 480w, images/product-3-800.webp 800w" 
-                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px">
-                  <source type="image/png" 
-                          srcset="images/product-3-480.png 480w, images/product-3-800.png 800w" 
-                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px">
-                  <img src="images/product-3.svg" 
-                       alt="Клавиатура KeyCraft Ultra TKL" 
-                       class="product-card__image" 
-                       width="320" 
-                       height="240" 
-                       loading="lazy">
-                </picture>
-              </div>
-              <div class="product-card__body">
-                <span class="product-card__category">Клавиатуры TKL (80%)</span>
-                <h2 class="product-card__title">
-                  <a href="product.html">KeyCraft Ultra TKL</a>
-                </h2>
-                <p class="product-card__description">
-                  Киберспортивная раскладка без цифрового блока, отклик 1 мс, встроенная память профилей и подсветка.
-                </p>
-                <div class="product-card__footer">
-                  <div class="product-card__price-box">
-                    <span class="product-card__price-old">10 990 ₽</span>
-                    <span class="product-card__price">9 340 ₽</span>
-                  </div>
-                  <div class="button-group">
-                    <a href="product.html" class="button button--primary">Подробнее</a>
-                    <button type="button" class="button button--outline" data-open-modal="quick-order" data-product="KeyCraft Ultra TKL">Купить</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Товар 4 -->
-            <article class="product-card">
-              <div class="product-card__image-box">
-                <picture>
-                  <source type="image/webp" 
-                          srcset="images/product-4-480.webp 480w, images/product-4-800.webp 800w" 
-                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px">
-                  <source type="image/png" 
-                          srcset="images/product-4-480.png 480w, images/product-4-800.png 800w" 
-                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px">
-                  <img src="images/product-4.svg" 
-                       alt="Клавиатура KeyCraft Retro Classic" 
-                       class="product-card__image" 
-                       width="320" 
-                       height="240" 
-                       loading="lazy">
-                </picture>
-              </div>
-              <div class="product-card__body">
-                <span class="product-card__category">Классические клавиатуры</span>
-                <h2 class="product-card__title">
-                  <a href="product.html">KeyCraft Retro Classic</a>
-                </h2>
-                <p class="product-card__description">
-                  Эстетика винтажных терминалов 80-х годов с плотными PBT-кейкапами и тактильными переключателями Brown.
-                </p>
-                <div class="product-card__footer">
-                  <div class="product-card__price-box">
-                    <span class="product-card__price">8 790 ₽</span>
-                  </div>
-                  <div class="button-group">
-                    <a href="product.html" class="button button--primary">Подробнее</a>
-                    <button type="button" class="button button--outline" data-open-modal="quick-order" data-product="KeyCraft Retro Classic">Купить</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Товар 5 -->
-            <article class="product-card">
-              <span class="product-card__badge product-card__badge--hit">Популярное</span>
-              <div class="product-card__image-box">
-                <picture>
-                  <source type="image/webp" 
-                          srcset="images/product-5-480.webp 480w, images/product-5-800.webp 800w" 
-                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px">
-                  <source type="image/png" 
-                          srcset="images/product-5-480.png 480w, images/product-5-800.png 800w" 
-                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px">
-                  <img src="images/product-5.svg" 
-                       alt="Набор свитчей Linear Red 70 шт" 
-                       class="product-card__image" 
-                       width="320" 
-                       height="240" 
-                       loading="lazy">
-                </picture>
-              </div>
-              <div class="product-card__body">
-                <span class="product-card__category">Переключатели</span>
-                <h2 class="product-card__title">
-                  <a href="product.html">Свитчи Linear Red (70 шт)</a>
-                </h2>
-                <p class="product-card__description">
-                  Линейные переключатели с силой нажатия 45 г, гладким штоком из POM-пластика и заводской смазкой.
-                </p>
-                <div class="product-card__footer">
-                  <div class="product-card__price-box">
-                    <span class="product-card__price">2 490 ₽</span>
-                  </div>
-                  <div class="button-group">
-                    <a href="product.html" class="button button--primary">Подробнее</a>
-                    <button type="button" class="button button--outline" data-open-modal="quick-order" data-product="Линейные свитчи Red (70 шт)">Купить</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Товар 6 -->
-            <article class="product-card">
-              <span class="product-card__badge product-card__badge--new">Новинка</span>
-              <div class="product-card__image-box">
-                <picture>
-                  <source type="image/webp" 
-                          srcset="images/product-6-480.webp 480w, images/product-6-800.webp 800w" 
-                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px">
-                  <source type="image/png" 
-                          srcset="images/product-6-480.png 480w, images/product-6-800.png 800w" 
-                          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px">
-                  <img src="images/product-6.svg" 
-                       alt="Кейкапы Gradient Wave PBT" 
-                       class="product-card__image" 
-                       width="320" 
-                       height="240" 
-                       loading="lazy">
-                </picture>
-              </div>
-              <div class="product-card__body">
-                <span class="product-card__category">Кейкапы</span>
-                <h2 class="product-card__title">
-                  <a href="product.html">Кейкапы Gradient Wave PBT</a>
-                </h2>
-                <p class="product-card__description">
-                  Набор из 134 клавиш профиля Cherry с сублимационной печатью символов и градиентным переходом оттенков.
-                </p>
-                <div class="product-card__footer">
-                  <div class="product-card__price-box">
-                    <span class="product-card__price">3 290 ₽</span>
-                  </div>
-                  <div class="button-group">
-                    <a href="product.html" class="button button--primary">Подробнее</a>
-                    <button type="button" class="button button--outline" data-open-modal="quick-order" data-product="PBT Кейкапы Gradient Wave">Купить</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-
+          <p class="catalog-toolbar__count" id="catalog-count" role="status"></p>
+          <p class="shop-feedback" id="catalog-feedback" role="status"></p>
+          <div class="catalog-grid" id="catalog-products"></div>
+          <div class="order-summary shop-empty" id="catalog-empty" hidden>
+            <h2>Товары не найдены</h2>
+            <p>Попробуйте изменить запрос или сбросить фильтры.</p>
+            <button class="button button--secondary" type="button" id="catalog-reset">Сбросить фильтры</button>
           </div>
+          <noscript>Для просмотра каталога включите JavaScript.</noscript>
         </section>
-
       </div>
-
     </div>
   </main>
 
@@ -521,9 +186,9 @@
         <h2 id="modal-title" class="modal__title">Быстрый заказ</h2>
         <button type="button" class="modal__close" data-close-modal aria-label="Закрыть модальное окно">×</button>
       </div>
-      <p class="modal__description">Оставьте контакты, и менеджер перезвонит для подтверждения деталей заказа в течение 15 минут.</p>
+      <p class="modal__description">Оставьте контакты для подготовки учебной заявки.</p>
       
-      <form action="order.html" method="get" class="order-form">
+      <form class="order-form" data-consultation novalidate>
         <div class="order-form__field">
           <label for="modal-name" class="order-form__label">Ваше имя <span class="order-form__required">*</span></label>
           <input type="text" id="modal-name" name="user_name" class="order-form__input" placeholder="Иван Иванов" autocomplete="name" required>
@@ -548,7 +213,7 @@
 
         <div class="order-form__field">
           <label for="modal-consent" class="order-form__checkbox-label">
-            <input type="checkbox" id="modal-consent" name="consent" class="order-form__checkbox" required checked>
+            <input type="checkbox" id="modal-consent" name="consent" class="order-form__checkbox" required>
             <span>Согласен на обработку персональных данных</span>
           </label>
         </div>
@@ -567,6 +232,6 @@
     </svg>
   </button>
 
-  <script src="js/main.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

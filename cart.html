@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина | KeyCraft</title>
+  <meta name="description" content="Корзина интернет-магазина KeyCraft.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
+
+  <!-- Шапка сайта -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__brand">
+        <a href="index.html" class="site-header__logo" aria-label="KeyCraft на главную">
+          <img src="images/logo.svg" alt="Логотип KeyCraft" class="site-header__logo-img" width="160" height="38">
+        </a>
+      </div>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Основное меню">
+        <div class="site-nav__header">
+          <span class="site-nav__title">Навигация</span>
+          <button type="button" class="site-nav__close-btn" id="menu-close-btn" aria-label="Закрыть меню">✕</button>
+        </div>
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a href="index.html" class="site-nav__link">Главная</a>
+          </li>
+          <li class="site-nav__item">
+            <a href="catalog.html" class="site-nav__link">Каталог</a>
+          </li>
+          <li class="site-nav__item">
+            <a href="index.html#advantages" class="site-nav__link">Преимущества</a>
+          </li>
+          <li class="site-nav__item">
+            <a href="index.html#popular" class="site-nav__link">Популярное</a>
+          </li>
+          <li class="site-nav__item">
+            <a href="cart.html" class="site-nav__link site-nav__link--active" aria-current="page">Корзина <span data-cart-count></span></a>
+          </li>
+          <li class="site-nav__item">
+            <a href="order.html" class="site-nav__link">Заказ</a>
+          </li>
+          <li class="site-nav__item">
+            <a href="contacts.html" class="site-nav__link">Контакты</a>
+          </li>
+        </ul>
+        <div class="site-nav__footer">
+          <button type="button" class="button button--primary button--full" data-open-modal="quick-order" data-product="Консультация">Быстрая консультация</button>
+        </div>
+      </nav>
+
+      <div class="site-header__actions">
+        <button type="button" class="button button--outline" data-open-modal="quick-order" data-product="Консультация">Консультация</button>
+        <button type="button" class="site-header__menu-toggle" id="menu-toggle-btn" aria-expanded="false" aria-controls="primary-nav" aria-label="Открыть навигационное меню">
+          <span class="site-header__menu-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="site-nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+
+  <!-- Единственный main -->
+  <main id="main-content" class="site-main">
+    <div class="container" id="cart-page">
+      <div class="section__header"><h1 class="section__title">Корзина</h1></div>
+      <section class="order-summary shop-empty" id="cart-empty" hidden>
+        <h2>Корзина пуста</h2>
+        <a class="button button--primary" href="catalog.html">Перейти в каталог</a>
+      </section>
+      <div class="order-layout" id="cart-content" hidden>
+        <section id="cart-items" aria-label="Товары в корзине"></section>
+        <aside class="order-summary">
+          <h2 class="order-summary__title">Стоимость товаров</h2>
+          <form id="promo-form" class="order-form__field">
+            <label for="promo-input">Промокод KEYCRAFT10</label>
+            <input class="order-form__input" id="promo-input" autocomplete="off" maxlength="30">
+            <button class="button button--secondary" type="submit">Применить</button>
+            <button class="button button--secondary" id="promo-clear" type="button" hidden>Убрать промокод</button>
+          </form>
+          <p class="shop-feedback" id="promo-feedback" role="status"></p>
+          <div id="cart-totals" aria-live="polite"></div>
+          <a class="button button--primary" href="order.html">Оформить заказ</a>
+        </aside>
+      </div>
+      <noscript>Для работы корзины включите JavaScript.</noscript>
+    </div>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer id="contacts" class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div class="site-footer__column">
+          <p class="site-footer__brand-title">KeyCraft</p>
+          <p class="site-footer__text">
+            Мастерская и магазин клавиатур с индивидуальной подгонкой стабилизаторов, смазкой свитчей и доставкой по всей России.
+          </p>
+        </div>
+
+        <div class="site-footer__column">
+          <h3 class="site-footer__title">Навигация</h3>
+          <ul class="site-footer__list">
+            <li><a href="index.html" class="site-footer__link">Главная страница</a></li>
+            <li><a href="catalog.html" class="site-footer__link">Каталог товаров</a></li>
+            <li><a href="product.html" class="site-footer__link">Флагманская модель</a></li>
+            <li><a href="order.html" class="site-footer__link">Оформление заявки</a></li>
+            <li><a href="contacts.html" class="site-footer__link">Контакты и адрес</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__column">
+          <h3 class="site-footer__title">Быстрые якоря</h3>
+          <ul class="site-footer__list">
+            <li><a href="index.html#advantages" class="site-footer__link">Преимущества</a></li>
+            <li><a href="index.html#popular" class="site-footer__link">Популярные товары</a></li>
+            <li><a href="index.html#contacts" class="site-footer__link">Контакты подвала</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__column">
+          <h3 class="site-footer__title">Связь с нами</h3>
+          <ul class="site-footer__list">
+            <li>Телефон: +7 (495) 820-13-25</li>
+            <li>Эл. почта: hello@keycraft-shop.ru</li>
+            <li>Адрес: г. Москва, ул. Спартаковская, д. 2, стр. 1</li>
+            <li>Режим: ежедневно с 10:00 до 21:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© 2026 KeyCraft. Учебный проект по дисциплине «Фронтенд и бэкенд разработка». Студент: Панов А. А., группа ЭФБО-13-25.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно быстрого заказа -->
+  <dialog id="quick-order-dialog" class="modal" aria-labelledby="modal-title" aria-modal="true">
+    <div class="modal__inner">
+      <div class="modal__header">
+        <h2 id="modal-title" class="modal__title">Быстрый заказ</h2>
+        <button type="button" class="modal__close" data-close-modal aria-label="Закрыть модальное окно">×</button>
+      </div>
+      <p class="modal__description">Оставьте контакты для подготовки учебной заявки.</p>
+
+      <form class="order-form" data-consultation novalidate>
+        <div class="order-form__field">
+          <label for="modal-name" class="order-form__label">Ваше имя <span class="order-form__required">*</span></label>
+          <input type="text" id="modal-name" name="user_name" class="order-form__input" placeholder="Иван Иванов" autocomplete="name" required>
+        </div>
+
+        <div class="order-form__field">
+          <label for="modal-phone" class="order-form__label">Номер телефона <span class="order-form__required">*</span></label>
+          <input type="tel" id="modal-phone" name="user_phone" class="order-form__input" placeholder="+7 (999) 000-00-00" autocomplete="tel" required>
+        </div>
+
+        <div class="order-form__field">
+          <label for="modal-product" class="order-form__label">Выбранный товар</label>
+          <select id="modal-product" name="product_name" class="order-form__select">
+            <option value="KeyCraft Pro 75">KeyCraft Pro 75 (11 990 ₽)</option>
+            <option value="KeyCraft Master 65">KeyCraft Master 65 (9 490 ₽)</option>
+            <option value="KeyCraft Ultra TKL">KeyCraft Ultra TKL (9 340 ₽)</option>
+            <option value="KeyCraft Retro Classic">KeyCraft Retro Classic (8 790 ₽)</option>
+            <option value="Линейные свитчи Red (70 шт)">Линейные свитчи Red (2 490 ₽)</option>
+            <option value="PBT Кейкапы Gradient Wave">PBT Кейкапы Gradient Wave (3 290 ₽)</option>
+          </select>
+        </div>
+
+        <div class="order-form__field">
+          <label for="modal-consent" class="order-form__checkbox-label">
+            <input type="checkbox" id="modal-consent" name="consent" class="order-form__checkbox" required>
+            <span>Согласен на обработку персональных данных</span>
+          </label>
+        </div>
+
+        <div class="order-form__actions">
+          <button type="submit" class="button button--primary button--full">Подтвердить заявку</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Кнопка «Наверх» -->
+  <button type="button" class="scroll-top-button" aria-label="Прокрутить страницу наверх">
+    <svg class="scroll-top-button__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+  </button>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

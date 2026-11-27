@@ -1,12 +1,19 @@
+import { initCatalog, initProduct } from './catalog.js';
+import { initCart } from './cart.js';
+import { initValidation } from './validation.js';
+
 /**
  * main.js — Скрипт интерактивного взаимодействия KeyCraft
- * Контрольная работа №3: Адаптивная вёрстка и доступность
+ * Контрольная работа №4: JavaScript и DOM
  * Реализует доступное мобильное меню (Drawer), аккордеон фильтров,
  * модальное окно (<dialog>) с ловушкой фокуса и кнопку «Наверх».
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  'use strict';
+  initCatalog();
+  initProduct();
+  initCart();
+  initValidation();
 
   /* ==========================================================================
      1. Мобильное навигационное меню (Off-canvas Drawer)
@@ -110,6 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
       lastActiveElement = button;
       const productName = button.getAttribute('data-product');
       if (productName && modalProductSelect) {
+        modalProductSelect.selectedIndex = 0;
         // Подстановка в select
         for (let i = 0; i < modalProductSelect.options.length; i++) {
           if (modalProductSelect.options[i].text.includes(productName) || 

@@ -6,9 +6,9 @@
   <title>Оформление заказа | KeyCraft</title>
   <meta name="description" content="Оформление заказа кастомной механической клавиатуры KeyCraft: выбор способа доставки СДЭК или курьером, расчет стоимости и гарантия.">
   <link rel="icon" href="favicon.ico">
-  <link rel="canonical" href="https://s4cbs.github.io/kr3-responsive-shop/order.html">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/shop.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
@@ -39,6 +39,9 @@
           </li>
           <li class="site-nav__item">
             <a href="index.html#popular" class="site-nav__link">Популярное</a>
+          </li>
+          <li class="site-nav__item">
+            <a href="cart.html" class="site-nav__link">Корзина <span data-cart-count></span></a>
           </li>
           <li class="site-nav__item">
             <a href="order.html" class="site-nav__link site-nav__link--active" aria-current="page">Заказ</a>
@@ -92,7 +95,7 @@
         <section class="order-form-container" aria-labelledby="form-heading">
           <h2 id="form-heading" class="visually-hidden">Данные покупателя</h2>
 
-          <form action="order.html" method="post" class="order-form">
+          <form class="order-form" id="checkout-form" novalidate>
             
             <div class="order-form__grid">
               <!-- Поле 1: Имя -->
@@ -149,14 +152,7 @@
                   Выбранный товар или услуга <span class="order-form__required">*</span>
                 </label>
                 <select id="order-product-choice" name="product_item" class="order-form__select" required>
-                  <option value="">Выберите позицию из каталога</option>
-                  <option value="kc-pro-75" selected>KeyCraft Pro 75 (11 990 ₽)</option>
-                  <option value="kc-master-65">KeyCraft Master 65 (9 490 ₽)</option>
-                  <option value="kc-ultra-tkl">KeyCraft Ultra TKL (9 340 ₽)</option>
-                  <option value="kc-retro-classic">KeyCraft Retro Classic (8 790 ₽)</option>
-                  <option value="switches-red">Свитчи Linear Red 70 шт (2 490 ₽)</option>
-                  <option value="keycaps-gradient">Кейкапы Gradient Wave PBT (3 290 ₽)</option>
-                  <option value="custom-assembly">Индивидуальная кастомная сборка под ключ</option>
+                  <option value="">Выберите товар или услугу</option>
                 </select>
               </div>
 
@@ -204,7 +200,6 @@
                     name="consent_agreement" 
                     class="order-form__checkbox" 
                     required
-                    checked
                   >
                   <span>
                     Подтверждаю согласие на обработку персональных данных в соответствии с условиями сервиса <span class="order-form__required">*</span>
@@ -215,7 +210,7 @@
 
             <!-- Кнопки действий -->
             <div class="order-form__actions">
-              <button type="submit" class="button button--primary">Отправить заявку</button>
+              <button type="submit" class="button button--primary">Подготовить заявку</button>
               <a href="catalog.html" class="button button--secondary">Вернуться в каталог</a>
             </div>
 
@@ -224,36 +219,9 @@
 
         <!-- Боковая информационная панель (aside) -->
         <aside class="order-summary" aria-label="Сводка заказа">
-          <h2 class="order-summary__title">Предварительный расчет</h2>
-          
-          <div class="order-summary__item">
-            <span>Клавиатура KeyCraft Pro 75:</span>
-            <strong>11 990 ₽</strong>
-          </div>
-          <div class="order-summary__item">
-            <span>Заводская смазка Krytox:</span>
-            <span>Включено</span>
-          </div>
-          <div class="order-summary__item">
-            <span>Шумоизоляция Gasket:</span>
-            <span>Включено</span>
-          </div>
-          <div class="order-summary__item">
-            <span>Доставка по тарифу СДЭК:</span>
-            <span>от 250 ₽</span>
-          </div>
-
-          <div class="order-summary__total">
-            <span>Итого к оплате:</span>
-            <span>12 240 ₽</span>
-          </div>
-
-          <div style="margin-top: var(--space-lg); font-size: 0.88rem; color: var(--color-text-muted); line-height: 1.5;">
-            <p><strong>Порядок работы:</strong></p>
-            <p>1. Менеджер проверяет складской остаток и связывается с вами по телефону.</p>
-            <p>2. Согласуем удобный пункт выдачи или время приезда курьера.</p>
-            <p>3. Оплата заказа происходит при получении после осмотра коробки.</p>
-          </div>
+          <h2 class="order-summary__title">Сводка заказа</h2>
+          <div id="checkout-summary"></div>
+          <p>Стоимость доставки уточняется отдельно.</p>
         </aside>
 
       </div>
@@ -316,9 +284,9 @@
         <h2 id="modal-title" class="modal__title">Быстрый заказ</h2>
         <button type="button" class="modal__close" data-close-modal aria-label="Закрыть модальное окно">×</button>
       </div>
-      <p class="modal__description">Оставьте контакты, и менеджер перезвонит для подтверждения деталей заказа в течение 15 минут.</p>
+      <p class="modal__description">Оставьте контакты для подготовки учебной заявки.</p>
       
-      <form action="order.html" method="get" class="order-form">
+      <form class="order-form" data-consultation novalidate>
         <div class="order-form__field">
           <label for="modal-name" class="order-form__label">Ваше имя <span class="order-form__required">*</span></label>
           <input type="text" id="modal-name" name="user_name" class="order-form__input" placeholder="Иван Иванов" autocomplete="name" required>
@@ -343,7 +311,7 @@
 
         <div class="order-form__field">
           <label for="modal-consent" class="order-form__checkbox-label">
-            <input type="checkbox" id="modal-consent" name="consent" class="order-form__checkbox" required checked>
+            <input type="checkbox" id="modal-consent" name="consent" class="order-form__checkbox" required>
             <span>Согласен на обработку персональных данных</span>
           </label>
         </div>
@@ -362,6 +330,6 @@
     </svg>
   </button>
 
-  <script src="js/main.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -6,11 +6,11 @@
   <title>KeyCraft — Магазин кастомных механических клавиатур</title>
   <meta name="description" content="Интернет-магазин кастомных механических клавиатур KeyCraft: модели 65%, 75% и TKL, смазанные свитчи Krytox, PBT-кейкапы и быстрая доставка по РФ.">
   <link rel="icon" href="favicon.ico">
-  <link rel="canonical" href="https://s4cbs.github.io/kr3-responsive-shop/index.html">
   <!-- Подключение базовых стилей проекта -->
   <link rel="stylesheet" href="css/style.css">
   <!-- Подключение отдельного файла адаптивных стилей (КР №3) -->
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/shop.css">
 </head>
 <body>
   <!-- Ссылка для быстрого перехода к содержимому (доступность A11y) -->
@@ -43,6 +43,9 @@
           </li>
           <li class="site-nav__item">
             <a href="index.html#popular" class="site-nav__link">Популярное</a>
+          </li>
+          <li class="site-nav__item">
+            <a href="cart.html" class="site-nav__link">Корзина <span data-cart-count></span></a>
           </li>
           <li class="site-nav__item">
             <a href="order.html" class="site-nav__link">Заказ</a>
@@ -184,7 +187,7 @@
             <div class="product-card__body">
               <span class="product-card__category">Клавиатуры 75%</span>
               <h3 class="product-card__title">
-                <a href="product.html">KeyCraft Pro 75</a>
+                <a href="product.html?id=1">KeyCraft Pro 75</a>
               </h3>
               <p class="product-card__description">
                 Алюминиевый корпус, беспроводной режим 2.4 ГГц и Bluetooth, гаскет-маунт и регулятор громкости.
@@ -194,8 +197,8 @@
                   <span class="product-card__price">11 990 ₽</span>
                 </div>
                 <div class="button-group">
-                  <a href="product.html" class="button button--primary">Подробнее</a>
-                  <button type="button" class="button button--outline" data-open-modal="quick-order" data-product="KeyCraft Pro 75">Купить</button>
+                  <a href="product.html?id=1" class="button button--primary">Подробнее</a>
+                  <button type="button" class="button button--outline" data-add-product="1">В корзину</button>
                 </div>
               </div>
             </div>
@@ -223,7 +226,7 @@
             <div class="product-card__body">
               <span class="product-card__category">Клавиатуры 65%</span>
               <h3 class="product-card__title">
-                <a href="product.html">KeyCraft Master 65</a>
+                <a href="product.html?id=2">KeyCraft Master 65</a>
               </h3>
               <p class="product-card__description">
                 Компактная основа с отделкой из темного ореха, тихие переключатели и сменный кабель Type-C.
@@ -233,8 +236,8 @@
                   <span class="product-card__price">9 490 ₽</span>
                 </div>
                 <div class="button-group">
-                  <a href="product.html" class="button button--primary">Подробнее</a>
-                  <button type="button" class="button button--outline" data-open-modal="quick-order" data-product="KeyCraft Master 65">Купить</button>
+                  <a href="product.html?id=2" class="button button--primary">Подробнее</a>
+                  <button type="button" class="button button--outline" data-add-product="2">В корзину</button>
                 </div>
               </div>
             </div>
@@ -262,7 +265,7 @@
             <div class="product-card__body">
               <span class="product-card__category">Клавиатуры TKL (80%)</span>
               <h3 class="product-card__title">
-                <a href="product.html">KeyCraft Ultra TKL</a>
+                <a href="product.html?id=3">KeyCraft Ultra TKL</a>
               </h3>
               <p class="product-card__description">
                 Турнирная раскладка без цифрового блока, частота опроса 1000 Гц и настраиваемая RGB-подсветка.
@@ -273,8 +276,8 @@
                   <span class="product-card__price">9 340 ₽</span>
                 </div>
                 <div class="button-group">
-                  <a href="product.html" class="button button--primary">Подробнее</a>
-                  <button type="button" class="button button--outline" data-open-modal="quick-order" data-product="KeyCraft Ultra TKL">Купить</button>
+                  <a href="product.html?id=3" class="button button--primary">Подробнее</a>
+                  <button type="button" class="button button--outline" data-add-product="3">В корзину</button>
                 </div>
               </div>
             </div>
@@ -421,9 +424,9 @@
         <h2 id="modal-title" class="modal__title">Быстрый заказ</h2>
         <button type="button" class="modal__close" data-close-modal aria-label="Закрыть модальное окно">×</button>
       </div>
-      <p class="modal__description">Оставьте контакты, и менеджер перезвонит для подтверждения деталей заказа в течение 15 минут.</p>
+      <p class="modal__description">Оставьте контакты для подготовки учебной заявки.</p>
       
-      <form action="order.html" method="get" class="order-form">
+      <form class="order-form" data-consultation novalidate>
         <div class="order-form__field">
           <label for="modal-name" class="order-form__label">Ваше имя <span class="order-form__required">*</span></label>
           <input type="text" id="modal-name" name="user_name" class="order-form__input" placeholder="Иван Иванов" autocomplete="name" required>
@@ -448,7 +451,7 @@
 
         <div class="order-form__field">
           <label for="modal-consent" class="order-form__checkbox-label">
-            <input type="checkbox" id="modal-consent" name="consent" class="order-form__checkbox" required checked>
+            <input type="checkbox" id="modal-consent" name="consent" class="order-form__checkbox" required>
             <span>Согласен на обработку персональных данных</span>
           </label>
         </div>
@@ -467,6 +470,6 @@
     </svg>
   </button>
 
-  <script src="js/main.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
