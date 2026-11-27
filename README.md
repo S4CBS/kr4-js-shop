@@ -6,6 +6,8 @@
 - Группа — ЭФБО-13-25
 - Основа — адаптивный магазин [КР №3](https://github.com/S4CBS/kr3-responsive-shop)
 
+**Демо** — [GitHub Pages](https://s4cbs.github.io/kr4-js-shop/).
+
 ## Запуск
 
 В корне проекта запустите `python -m http.server 8000` и откройте [главную страницу](http://localhost:8000/). HTTP-сервер нужен для загрузки ES-модулей. Зависимости JavaScript устанавливать не требуется.
